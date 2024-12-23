@@ -1,39 +1,32 @@
 """
 This program is a driver for PNG tubers.
 It rotates between 4 states
-    1. Idle (microphon input not detected)
+    1. Idle (microphone input not detected)
     2. Blinking (idle)
     3. Talking (microphone input detected)
     4. Blinking while talking
 """
 
-import pygame
+import pygame 
+import sounddevice as sd
+import numpy as np
 
-#init pygame
+def change_image_size(img):
+    SCALE_FACTOR = 5
+    display_h, display_w = img.get_height() // SCALE_FACTOR , img.get_width() // SCALE_FACTOR
+    display_img = pygame.transform.scale(img, (display_w, display_h))
+    return display_img
+
+#init pgame
 pygame.init()
 
 # clock stuff
 clock = pygame.time.Clock()
 
-def change_image_size(img):
-    # scale image 
-    h_img = img.get_height()
-    w_img = img.get_width()
-
-    # resize the image
-    SCALE_FACTOR = 5
-    display_h = h_img // SCALE_FACTOR
-    display_w  = w_img // SCALE_FACTOR
-    display_img = pygame.transform.scale(img, (display_w, display_h))
-    return display_img
-
 # load image
 image_list = ["img/broc0.png", "img/broc1.png", "img/broc2.png", "img/broc3.png"]
 images = [change_image_size(pygame.image.load(img)) for img in image_list]
-
 background_img = change_image_size(pygame.image.load("img/background.jpg"))
-
-
 
 # create a display window
 screen = pygame.display.set_mode(images[0].get_size(),pygame.NOFRAME)
@@ -60,12 +53,6 @@ while running:
             screen.blit(images[current_image_idx],(0,0))
 
     pygame.display.flip()
-
-    #cap the frame rate:w
+    #cap the frame rate
     clock.tick(24)
-
 pygame.quit()
-
-
-
-

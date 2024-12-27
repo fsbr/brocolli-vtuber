@@ -18,7 +18,7 @@ def change_image_size(img):
     return display_img
 
 # Start the audio input stream
-threshold = 0.0029      #0.0019 works well at home
+threshold = 0.0029      #0.0019 works well at home, 0.0029 works will in other location
 volume_above_threshold = False
 global volume
 

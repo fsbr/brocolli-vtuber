@@ -18,12 +18,10 @@ def change_image_size(img):
     return display_img
 
 # Start the audio input stream
-threshold = 0.0029      #0.0019 works well at home, 0.0029 works will in other location
+threshold = 0.0060      #0.0019 works well at home, 0.0029 works will in other location
 volume_above_threshold = False
 global volume
 
-GREEN = (0,255, 0)
-RED = (255, 0, 0)
 tuber_state = 2
 
 def audio_callback(indata, frames, time, status):
@@ -54,10 +52,11 @@ costume = 1
 vtuber_state = 2
 eyes_open, eyes_closed, mouth_open, mouth_closed  = 2, ~2, 1, ~1
 blink, blink_timer = False, 0
+bounce, bounce_timer, bounce_trajectory =  False, 0, [-2,-2,-4,-4,-6,-6,-8,-8,-6,-6,-4,-4,-2,-2]
 
 # create a display window
 screen = pygame.display.set_mode(images[0][0].get_size()) # ,pygame.NOFRAME)
-pygame.display.set_caption("BROCOLLI AI TV")
+pygame.display.set_caption("BROCOLLI TV")
 
 screen.blit(background_img,(0,0))
 screen.blit(images[costume][vtuber_state], (0,0))
@@ -94,12 +93,19 @@ while running:
         blink = False
     # update display
     blink_timer+=1
-    if blink_timer == 5 and (vtuber_state & 1<<1) == 0 :
+    if blink_timer == 5 and (vtuber_state & 1<<1) == 0:
         vtuber_state ^= eyes_open
         blink_timer = 0
         blink = False
+
+
+    # when i speak i want to move the dude
+    y_position = bounce_trajectory[bounce_timer] if (bounce_timer < (len(bounce_trajectory)-1) and volume_above_threshold) else 0
+    bounce_timer+=1
+    bounce_timer = 0 if bounce_timer >= len(bounce_trajectory) - 1 else bounce_timer
+    
     screen.blit(background_img,(0,0))
-    screen.blit(images[costume][vtuber_state],(0,0))
+    screen.blit(images[costume][vtuber_state],(0,y_position))
 
     pygame.display.flip()
     #cap the frame rate

@@ -10,6 +10,7 @@ import sounddevice as sd
 import numpy as np
 import random as rng
 
+# this is a method for the VTuber class
 def change_image_size(img):
     SCALE_FACTOR = 5
     display_h, display_w = img.get_height() // SCALE_FACTOR , img.get_width() // SCALE_FACTOR
@@ -17,7 +18,7 @@ def change_image_size(img):
     return display_img
 
 # Start the audio input stream
-threshold = 0.0060      #0.0019 works well at home, 0.0029 works will in other location
+threshold = 0.0350      #0.0019 works well at home, 0.0029 works will in other location
 volume_above_threshold = False
 global volume
 
@@ -70,10 +71,10 @@ while running:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_1:
                 costume = 0
-                print(costume)
+                print("Costume changed to:", costume)
             if event.key == pygame.K_2:
                 costume = 1
-                print(costume)
+                print("Costume changed to:", costume)
 
     vtuber_state = (vtuber_state | mouth_open) if volume_above_threshold else (vtuber_state & mouth_closed)
 
